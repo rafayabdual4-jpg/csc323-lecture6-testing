@@ -1,0 +1,103 @@
+LECTURE 6 CAPTURED LOCAL RUNS
+
+These examples support discussion if execution is unavailable. They do not represent a student run or a hosted GitHub run. Predict each outcome before reading.
+
+
+1 BASELINE
+==========
+test_college_existing_loan_keeps_promised_date (test_acceptance.AcceptanceExamples.test_college_existing_loan_keeps_promised_date) ... ok
+test_college_new_loan_crosses_into_december (test_acceptance.AcceptanceExamples.test_college_new_loan_crosses_into_december) ... ok
+test_new_record_has_iso_date_text (test_integration.IntegrationTests.test_new_record_has_iso_date_text) ... ok
+test_service_passes_saved_date_to_policy (test_integration.IntegrationTests.test_service_passes_saved_date_to_policy) ... ok
+test_existing_loan_keeps_saved_date (test_unit.UnitTests.test_existing_loan_keeps_saved_date) ... ok
+test_new_loan_uses_five_days (test_unit.UnitTests.test_new_loan_uses_five_days) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+Exit status: 0
+
+
+2 ADDED BOUNDARY TESTS
+======================
+test_college_existing_loan_keeps_promised_date (test_acceptance.AcceptanceExamples.test_college_existing_loan_keeps_promised_date) ... ok
+test_college_new_loan_crosses_into_december (test_acceptance.AcceptanceExamples.test_college_new_loan_crosses_into_december) ... ok
+test_month_boundary (test_boundaries.BoundaryTests.test_month_boundary) ... ok
+test_year_boundary (test_boundaries.BoundaryTests.test_year_boundary) ... ok
+test_new_record_has_iso_date_text (test_integration.IntegrationTests.test_new_record_has_iso_date_text) ... ok
+test_service_passes_saved_date_to_policy (test_integration.IntegrationTests.test_service_passes_saved_date_to_policy) ... ok
+test_existing_loan_keeps_saved_date (test_unit.UnitTests.test_existing_loan_keeps_saved_date) ... ok
+test_new_loan_uses_five_days (test_unit.UnitTests.test_new_loan_uses_five_days) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+Exit status: 0
+
+
+3 BROKEN SERVICE
+================
+test_college_existing_loan_keeps_promised_date (test_acceptance.AcceptanceExamples.test_college_existing_loan_keeps_promised_date) ... FAIL
+test_college_new_loan_crosses_into_december (test_acceptance.AcceptanceExamples.test_college_new_loan_crosses_into_december) ... ok
+test_month_boundary (test_boundaries.BoundaryTests.test_month_boundary) ... ok
+test_year_boundary (test_boundaries.BoundaryTests.test_year_boundary) ... ok
+test_new_record_has_iso_date_text (test_integration.IntegrationTests.test_new_record_has_iso_date_text) ... ok
+test_service_passes_saved_date_to_policy (test_integration.IntegrationTests.test_service_passes_saved_date_to_policy) ... FAIL
+test_existing_loan_keeps_saved_date (test_unit.UnitTests.test_existing_loan_keeps_saved_date) ... ok
+test_new_loan_uses_five_days (test_unit.UnitTests.test_new_loan_uses_five_days) ... ok
+
+======================================================================
+FAIL: test_college_existing_loan_keeps_promised_date (test_acceptance.AcceptanceExamples.test_college_existing_loan_keeps_promised_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_acceptance.py", line 16, in test_college_existing_loan_keeps_promised_date
+    self.assertEqual(record["due_date"], "2026-11-12")
+AssertionError: '2026-11-14' != '2026-11-12'
+- 2026-11-14
+?          ^
++ 2026-11-12
+?          ^
+
+
+======================================================================
+FAIL: test_service_passes_saved_date_to_policy (test_integration.IntegrationTests.test_service_passes_saved_date_to_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_integration.py", line 12, in test_service_passes_saved_date_to_policy
+    self.assertEqual(record["due_date"], "2026-11-12")
+AssertionError: '2026-11-14' != '2026-11-12'
+- 2026-11-14
+?          ^
++ 2026-11-12
+?          ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=2)
+
+Exit status: 1
+
+
+4 REPAIRED SERVICE
+==================
+test_college_existing_loan_keeps_promised_date (test_acceptance.AcceptanceExamples.test_college_existing_loan_keeps_promised_date) ... ok
+test_college_new_loan_crosses_into_december (test_acceptance.AcceptanceExamples.test_college_new_loan_crosses_into_december) ... ok
+test_month_boundary (test_boundaries.BoundaryTests.test_month_boundary) ... ok
+test_year_boundary (test_boundaries.BoundaryTests.test_year_boundary) ... ok
+test_new_record_has_iso_date_text (test_integration.IntegrationTests.test_new_record_has_iso_date_text) ... ok
+test_service_passes_saved_date_to_policy (test_integration.IntegrationTests.test_service_passes_saved_date_to_policy) ... ok
+test_existing_loan_keeps_saved_date (test_unit.UnitTests.test_existing_loan_keeps_saved_date) ... ok
+test_new_loan_uses_five_days (test_unit.UnitTests.test_new_loan_uses_five_days) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+
+Exit status: 0
